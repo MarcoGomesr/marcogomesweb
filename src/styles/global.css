@@ -329,7 +329,7 @@ button {
 
 .btn--whatsapp {
   background: var(--whatsapp);
-  color: var(--ink);
+  color: #ffffff;
   border-color: var(--whatsapp);
 }
 
