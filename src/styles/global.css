@@ -12,6 +12,8 @@
   --whatsapp: #25d366;
   --whatsapp-deep: #1eb857;
   --whatsapp-ink: #128c4a;
+  --whatsapp-strong: #0b7a3b;
+  --whatsapp-strong-deep: #096230;
 }
 
 *,
@@ -326,34 +328,34 @@ button {
 }
 
 .btn--whatsapp {
-  background: var(--whatsapp);
+  background: var(--whatsapp-strong);
   color: #ffffff;
-  border-color: var(--whatsapp);
+  border-color: var(--whatsapp-strong);
 }
 
 .btn--whatsapp:hover {
-  background: var(--whatsapp-deep);
+  background: var(--whatsapp-strong-deep);
   transform: translateY(-1px);
 }
 
 .btn--whatsapp:focus-visible {
-  outline: 2px solid var(--whatsapp-deep);
+  outline: 2px solid var(--whatsapp-strong-deep);
   outline-offset: 2px;
 }
 
 .btn--whatsapp-outline {
   background: #ffffff;
-  border: 1.5px solid var(--whatsapp);
-  color: var(--whatsapp-ink);
+  border: 1.5px solid var(--whatsapp-strong);
+  color: var(--whatsapp-strong);
 }
 
 .btn--whatsapp-outline:hover {
   background: #f1fcf5;
-  border-color: var(--whatsapp-deep);
+  border-color: var(--whatsapp-strong-deep);
 }
 
 .btn--whatsapp-outline:focus-visible {
-  outline: 2px solid var(--whatsapp);
+  outline: 2px solid var(--whatsapp-strong);
   outline-offset: 2px;
 }
 
@@ -1052,7 +1054,7 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--whatsapp);
+  background: var(--whatsapp-strong);
   color: #ffffff;
   box-shadow: 0 8px 24px rgba(26, 33, 40, 0.22);
   transition:
@@ -1061,7 +1063,7 @@ button {
 }
 
 .whatsapp-fab:hover {
-  background: var(--whatsapp-deep);
+  background: var(--whatsapp-strong-deep);
   transform: translateY(-2px);
 }
 
