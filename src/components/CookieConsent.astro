@@ -39,6 +39,14 @@ import { analytics } from '../data/site';
       w.gtag = (...args: unknown[]) => {
         w.dataLayer.push(args);
       };
+      w.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+      w.gtag('consent', 'update', { analytics_storage: 'granted' });
       w.gtag('js', new Date());
       w.gtag('config', gaId);
 
@@ -83,6 +91,9 @@ import { analytics } from '../data/site';
         loadGA();
       } else {
         (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
+        if (document.getElementById('ga4')) {
+          w.gtag('consent', 'update', { analytics_storage: 'denied' });
+        }
       }
       hide();
     });

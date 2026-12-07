@@ -83,6 +83,7 @@ export const projects: Project[] = [
     tags: ["Contenido", "SEO", "Responsive"],
     initials: "LF",
     image: "london.png",
+    href: "https://londonfilmpremieres.com",
   },
   {
     client: "Yorkland Stone",
@@ -102,7 +103,6 @@ export const projects: Project[] = [
     tags: ["React", "GraphQL", "Webpack"],
     initials: "BB",
     image: "bbc.png",
-    href: "http://bbc.co.uk/",
   },
   {
     client: "Open Ecommerce",
