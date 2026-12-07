@@ -16,6 +16,7 @@
     "typecheck": "vp check --no-fmt --no-lint"
   },
   "dependencies": {
+    "@fontsource/source-sans-3": "^5.3.2",
     "astro": "^7.4.14"
   },
   "devDependencies": {

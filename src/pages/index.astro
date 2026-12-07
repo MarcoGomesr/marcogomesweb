@@ -1,11 +1,67 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Base from '../layouts/Base.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Header from '../components/Header.astro';
+import ProjectsCarousel from '../components/ProjectsCarousel.astro';
+import Icon from '../components/Icon.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site, services, cta, whatsapp } from '../data/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const year = new Date().getFullYear();
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<Base title={site.title} description={site.description}>
+  <SiteNav />
+
+  <div class="page">
+    <Header />
+
+    <main class="main">
+      <ProjectsCarousel />
+
+      <section class="section section--services" id="servicios" aria-labelledby="servicios-title">
+        <h2 class="section-title" id="servicios-title">Servicios</h2>
+        <ul class="services-grid">
+          {
+            services.map((service) => (
+              <li class="service-card">
+                <Icon name={service.icon} />
+                <h3 class="service-title">{service.title}</h3>
+                <p class="service-description">{service.description}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="cta-title" id="cta-title">{cta.title}</h2>
+        <p class="cta-text">{cta.text}</p>
+        <div class="cta-actions">
+          <WhatsAppButton />
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <a class="site-footer-brand" href="#top">
+          <img src={site.logo} alt="" width="24" height="24" />
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Enlaces del pie">
+          <ul class="site-footer-links">
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href={whatsapp.href} target="_blank" rel="noopener">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer-copy">
+        © {year} {site.name}. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+</Base>

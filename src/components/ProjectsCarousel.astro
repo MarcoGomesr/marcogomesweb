@@ -1,0 +1,110 @@
+---
+import { projects } from '../data/site';
+
+const total = projects.length;
+---
+
+<section
+  class="section section--projects"
+  id="proyectos"
+  aria-labelledby="proyectos-title"
+  aria-roledescription="carousel"
+>
+  <div class="section-head">
+    <h2 class="section-title" id="proyectos-title">Proyectos</h2>
+    <div class="carousel-nav">
+      <button class="carousel-btn" type="button" data-carousel-prev aria-label="Proyecto anterior">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button class="carousel-btn" type="button" data-carousel-next aria-label="Proyecto siguiente">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="carousel" data-carousel tabindex="0" role="group" aria-label="Diapositivas de proyectos">
+    {
+      projects.map((project, index) => (
+        <article
+          class="project"
+          data-carousel-item
+          aria-roledescription="slide"
+          aria-label={`${index + 1} de ${total}`}
+        >
+          <div class="project-cover" aria-hidden="true">
+            <span>{project.initials}</span>
+          </div>
+          <div class="project-body">
+            <p class="project-description">{project.description}</p>
+            <ul class="project-tags">
+              {project.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
+</section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-carousel]');
+
+  if (track) {
+    const items = Array.from(track.querySelectorAll<HTMLElement>('[data-carousel-item]'));
+    const status = document.querySelector<HTMLElement>('[data-carousel-status]');
+
+    const step = () => {
+      const card = items[0];
+      const gap = parseFloat(getComputedStyle(track).columnGap || '16') || 16;
+      return card ? card.offsetWidth + gap : 280;
+    };
+
+    const currentIndex = () => {
+      const trackRect = track.getBoundingClientRect();
+      const center = trackRect.left + trackRect.width / 2;
+      let best = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      items.forEach((item, index) => {
+        const rect = item.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = index;
+        }
+      });
+      return best;
+    };
+
+    let settled = 0;
+    const announce = () => {
+      const index = currentIndex();
+      if (index === settled) return;
+      settled = index;
+      if (status) status.textContent = `Proyecto ${index + 1} de ${items.length}`;
+    };
+
+    const prev = document.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = document.querySelector<HTMLButtonElement>('[data-carousel-next]');
+
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step() }));
+
+    if ('onscrollend' in track) {
+      track.addEventListener('scrollend', announce);
+    } else {
+      let timeout: number | undefined;
+      track.addEventListener(
+        'scroll',
+        () => {
+          window.clearTimeout(timeout);
+          timeout = window.setTimeout(announce, 140);
+        },
+        { passive: true },
+      );
+    }
+  }
+</script>

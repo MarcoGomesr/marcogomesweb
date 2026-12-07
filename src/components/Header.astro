@@ -1,0 +1,14 @@
+---
+import { hero } from '../data/site';
+---
+
+<div class="header">
+  <h1 class="headline">{hero.headline}</h1>
+  <p class="subheadline">{hero.subheadline}</p>
+
+  <div class="hero-actions">
+    <a class="btn btn--primary" href={hero.primary.href} target="_blank" rel="noopener">
+      {hero.primary.label}
+    </a>
+  </div>
+</div>
