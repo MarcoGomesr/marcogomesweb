@@ -1,36 +1,32 @@
 {
-  "name": "gatsby-datocms-demo",
-  "description": "Gatsby DatoCMS creative portfolio demo",
-  "version": "1.0.0",
-  "author": "Stefano Verna <s.verna@datocms.com>",
-  "dependencies": {
-    "dotenv": "^8.1.0",
-    "gatsby": "^2.20.0",
-    "gatsby-image": "^2.2.34",
-    "gatsby-plugin-react-helmet": "^3.1.16",
-    "gatsby-plugin-sass": "^2.1.24",
-    "gatsby-source-datocms": "^2.2.0",
-    "gatsby-source-filesystem": "^2.1.40",
-    "gatsby-transformer-remark": "^2.6.39",
-    "node-sass": "^4.13.0",
-    "react": "^16.10.2",
-    "react-dom": "^16.10.2",
-    "react-helmet": "^5.2.0",
-    "react-masonry-component": "^6.2.1",
-    "react-slick": "^0.25.2",
-    "slick-carousel": "^1.8.1"
-  },
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "MIT",
-  "main": "n/a",
+  "name": "marcogomesweb",
+  "version": "0.0.1",
+  "type": "module",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --trailing-comma es5 --no-semi --single-quote --write \"src/**/*.js\""
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "typecheck": "vp check --no-fmt --no-lint"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
   },
   "devDependencies": {
-    "prettier": "^1.17.0"
-  }
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "bun@1.4.5"
 }

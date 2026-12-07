@@ -1,53 +1,48 @@
-# Gatsby Portfolio Website
+# Astro Starter Kit: Basics
 
-This repo contains a static website written with [GatsbyJS](https://www.gatsbyjs.org/), integrated with content coming from [DatoCMS](https://www.datocms.com).
-
-![Preview](preview.png)
-
-[See the live demo](https://demo-datocms-gatsby.netlify.com/)
-
-If you want to use try this out yourself, you first need to set up a project on DatoCMS which will host your data.
-
-You can [sign up for a free account](https://dashboard.datocms.com/signup) and then you can simply click this button:
-
-[![Deploy with DatoCMS](https://dashboard.datocms.com/deploy/button.svg)](https://dashboard.datocms.com/projects/new-from-template/static-website/gatsby-portfolio)
-
-## Repo usage
-
-First, install the dependencies of this project:
-
-```
-yarn install
+```sh
+bun create astro@latest -- --template basics
 ```
 
-Add an `.env` file containing the read-only API token of your DatoCMS site:
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
 
+## 🚀 Project Structure
+
+Inside of your Astro project, you'll see the following folders and files:
+
+```text
+/
+├── public/
+│   └── favicon.svg
+├── src
+│   ├── assets
+│   │   └── astro.svg
+│   ├── components
+│   │   └── Welcome.astro
+│   ├── layouts
+│   │   └── Layout.astro
+│   └── pages
+│       └── index.astro
+└── package.json
 ```
-echo 'DATO_API_TOKEN=abc123' >> .env
-```
 
-Then, to run this website in development mode (with live-reload):
+To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
 
-```
-yarn develop
-```
+## 🧞 Commands
 
-To build the final, production ready static website:
+All commands are run from the root of the project, from a terminal:
 
-```
-yarn build
-```
+| Command                | Action                                           |
+| :--------------------- | :----------------------------------------------- |
+| `bun install`          | Installs dependencies                            |
+| `bun run dev`          | Starts local dev server at `localhost:4321`      |
+| `bun run build`        | Build your production site to `./dist/`          |
+| `bun run preview`      | Preview your build locally, before deploying     |
+| `bun run astro ...`    | Run CLI commands like `astro add`, `astro check` |
+| `bun run astro --help` | Get help using the Astro CLI                     |
+| `bun run check`        | Format, lint (Oxlint) and type-check with Vite+  |
+| `bun run check:fix`    | Same as `check`, applying available fixes        |
 
-The final result will be saved in the `public` directory.
+## 👀 Want to learn more?
 
-## About
-
-The goal of this project is to show how easily you can create static sites using the content (text, images, links, etc.) stored on [DatoCMS](https://www.datocms.com). This project is configured to fetch data from a specific administrative area using [the API DatoCMS provides](https://www.datocms.com/docs/content-management-api).
-
-You can find further information about how to integrate DatoCMS with Gatsby in [our documentation](https://www.datocms.com/docs/static-generators/gatsbyjs).
-
-This websites uses:
-
-- [Yarn](https://yarnpkg.com/) as package manager;
-- [GatsbyJS](https://github.com/gatsbyjs/gatsby) as website generator;
-- [gatsby-source-datocms](https://github.com/datocms/gatsby-source-datocms) to integrate the website with DatoCMS.
+Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
