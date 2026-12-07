@@ -28,6 +28,16 @@ export const whatsapp = {
   href: "https://wa.me/34603041952",
 };
 
+export const email = {
+  label: "marcogomesr@gmail.com",
+  href: "mailto:marcogomesr@gmail.com",
+};
+
+export const github = {
+  label: "GitHub",
+  href: "https://github.com/MarcoGomesr",
+};
+
 export const hero = {
   headline: "Transformo visitas en clientes",
   subheadline:
@@ -42,6 +52,14 @@ export const cta = {
 };
 
 export const projects: Project[] = [
+  {
+    client: "Pezzo Pizza",
+    title: "Ecommerce de pizza a domicilio",
+    description:
+      "Tienda online para pedir pizzas estofadas en Maracay: catálogo, carrito y pedidos, pensada para convertir cada visita en una venta.",
+    tags: ["Ecommerce", "Pedidos online", "Responsive"],
+    initials: "PZ",
+  },
   {
     client: "Atradius",
     title: "Portal de seguros corporativo",
@@ -94,48 +112,27 @@ export const projects: Project[] = [
 
 export const services: Service[] = [
   {
-    icon: "gears",
-    title: "Desarrollo web a medida",
+    icon: "html",
+    title: "Webs 100% a medida",
     description:
-      "Aplicaciones y sitios construidos con React, TypeScript y Astro, pensados para crecer sin reescribirlo todo.",
+      "Nada de plantillas ni copiar y pegar de IA. Escribo y reviso cada línea pensando en tu negocio: +10 años creando webs que funcionan.",
   },
   {
-    icon: "layout",
-    title: "Páginas que convierten",
+    icon: "shield",
+    title: "Seguridad de verdad",
     description:
-      "Landing pages con un objetivo claro: captar contactos, vender o presentar tu servicio sin distracciones.",
+      "Tu web y los datos de tus clientes, protegidos: HTTPS, formularios seguros y buenas prácticas desde el primer día.",
   },
   {
     icon: "chart",
-    title: "Rendimiento",
-    description: "Carga rápida en móvil: menos espera, mejor posicionamiento y más conversiones.",
-  },
-  {
-    icon: "responsive",
-    title: "Diseño responsive",
+    title: "Rápida y fácil de encontrar",
     description:
-      "Se ve y funciona igual de bien en móvil, tablet y escritorio, sin versiones recortadas.",
-  },
-  {
-    icon: "seo",
-    title: "SEO técnico",
-    description:
-      "Estructura, metadatos y contenido preparados para que tu negocio aparezca cuando lo buscan.",
-  },
-  {
-    icon: "html",
-    title: "Integraciones y APIs",
-    description:
-      "Conecto tu web con pagos, CRM, email o la API que necesites para automatizar el día a día.",
-  },
-  {
-    icon: "screen",
-    title: "Detalle pixel-perfect",
-    description: "Diseño cuidado al detalle y nítido en pantallas de alta densidad.",
+      "Carga al instante en el móvil y una estructura pensada para que te encuentren en Google. Menos espera, más clientes.",
   },
   {
     icon: "support",
-    title: "Soporte y mantenimiento",
-    description: "Actualizaciones, mejoras y alguien al otro lado cuando lo necesitas.",
+    title: "Trato cercano, sin excusas",
+    description:
+      "Trabajo con el corazón, reviso todo yo mismo y estoy al otro lado cuando me necesitas. Mi objetivo es que acabes encantado.",
   },
 ];

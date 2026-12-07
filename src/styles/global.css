@@ -1,7 +1,7 @@
 :root {
   --ink: #1a2128;
   --text: #2b2b2b;
-  --muted: #6d7a85;
+  --muted: #5a646e;
   --accent: #0e76bc;
   --accent-deep: #0b66a4;
   --line: #dcdbdb;
@@ -20,10 +20,34 @@
   box-sizing: border-box;
 }
 
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 6px;
+  transform: translateY(-2px);
+  background: var(--accent-deep);
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -44,6 +68,16 @@ figure,
 ul {
   margin: 0;
   padding: 0;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 img {
@@ -178,9 +212,9 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
+  gap: 52px;
   width: min(800px, calc(100% - 48px));
-  margin: 0 auto 40px;
+  margin: 0 auto 48px;
   padding: 24px 62px 56px;
   background: #ffffff;
 }
@@ -201,20 +235,20 @@ button {
 
 .headline {
   margin-top: 30px;
-  max-width: 560px;
-  font-size: 30px;
+  max-width: 580px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-wrap: balance;
 }
 
 .subheadline {
-  margin-top: 12px;
-  max-width: 520px;
+  margin-top: 16px;
+  max-width: 560px;
   font-size: 15.5px;
-  line-height: 1.7;
+  line-height: 1.65;
   color: var(--muted);
 }
 
@@ -222,8 +256,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin-top: 24px;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 /* Buttons */
@@ -268,10 +302,17 @@ button {
 .btn--whatsapp {
   background: var(--whatsapp);
   color: #ffffff;
+  border-color: var(--whatsapp);
 }
 
 .btn--whatsapp:hover {
   background: var(--whatsapp-deep);
+  transform: translateY(-1px);
+}
+
+.btn--whatsapp:focus-visible {
+  outline: 2px solid var(--whatsapp-deep);
+  outline-offset: 2px;
 }
 
 .btn--whatsapp-outline {
@@ -283,6 +324,11 @@ button {
 .btn--whatsapp-outline:hover {
   background: #f1fcf5;
   border-color: var(--whatsapp-deep);
+}
+
+.btn--whatsapp-outline:focus-visible {
+  outline: 2px solid var(--whatsapp);
+  outline-offset: 2px;
 }
 
 .btn--light {
@@ -308,32 +354,32 @@ button {
   flex-direction: column;
   align-items: flex-start;
   width: 100%;
-  padding: 28px;
+  padding: 32px;
   border-radius: 14px;
   background: linear-gradient(135deg, #0e76bc 0%, #0b66a4 55%, #1a2128 100%);
   color: #ffffff;
 }
 
 .cta-title {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
 .cta-text {
-  margin-top: 10px;
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.84);
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .cta-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 26px;
 }
 
 /* Main */
@@ -371,74 +417,65 @@ button {
   width: 100%;
 }
 
-/* Projects carousel */
+/* Projects marquee */
 
-.carousel-nav {
-  display: flex;
-  gap: 8px;
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 40px,
+    #000 calc(100% - 40px),
+    transparent 100%
+  );
 }
 
-.carousel-btn {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: #ffffff;
-  color: var(--ink);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    border-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
-    color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
-    opacity 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
-    transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-
-.carousel-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: scale(1.05);
-}
-
-.carousel-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.carousel-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.carousel {
+.marquee-track {
   display: flex;
   gap: 16px;
-  width: 100%;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  touch-action: manipulation;
-  -webkit-overflow-scrolling: touch;
+  width: max-content;
 }
 
-.carousel::-webkit-scrollbar {
-  display: none;
+.marquee-group {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.carousel:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 48s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(calc(-50% - 8px));
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 .project {
   display: flex;
   flex: 0 0 258px;
   flex-direction: column;
-  scroll-snap-align: start;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #ffffff;
@@ -537,21 +574,21 @@ button {
 .service-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
+  gap: 10px;
+  padding: 18px;
   border: 1px solid var(--card-line);
   border-radius: 12px;
   background: var(--card-bg);
   transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+    border-color 0.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 0.2s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .service-card:hover {
   background: #eef3f7;
   border-color: #d3dfe8;
-  transform: translateY(-2px);
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -574,8 +611,8 @@ button {
 
 .service-description {
   font-size: 13px;
-  line-height: 1.55;
-  color: #55636e;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 /* Site footer */
@@ -596,10 +633,17 @@ button {
 
 .site-footer-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.site-footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
 
 .site-footer-brand {
@@ -630,13 +674,51 @@ button {
   transition: color 0.2s ease;
 }
 
-.site-footer-links a:hover {
+.site-footer-links a:hover,
+.site-footer-links a:focus {
   color: #ffffff;
+}
+
+.site-footer-links a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 .site-footer-copy {
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.55);
+}
+
+.site-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.social-link:hover,
+.social-link:focus {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* Mobile */
@@ -684,23 +766,29 @@ button {
 
   .headline {
     margin-top: 24px;
-    font-size: 24px;
-    line-height: 1.25;
+    font-size: 26px;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
   }
 
   .subheadline {
+    margin-top: 14px;
     font-size: 15px;
+    line-height: 1.6;
+    max-width: 480px;
   }
 
   .hero-actions {
     width: 100%;
-    gap: 8px;
+    gap: 10px;
+    justify-content: center;
   }
 
   .btn {
     height: 42px;
-    padding: 0 16px;
-    font-size: 13.5px;
+    padding: 0 18px;
+    font-size: 13px;
+    gap: 8px;
   }
 
   .main {
@@ -712,14 +800,25 @@ button {
   }
 
   .cta {
-    padding: 22px;
+    padding: 24px;
   }
 
   .cta-title {
-    font-size: 21px;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .cta-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .cta-actions {
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .project {
-    flex: 0 0 78%;
+    flex: 0 0 245px;
   }
 }

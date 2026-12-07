@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import ProjectsCarousel from '../components/ProjectsCarousel.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { site, services, cta, whatsapp } from '../data/site';
 
 const year = new Date().getFullYear();
@@ -51,13 +52,16 @@ const year = new Date().getFullYear();
           <img src={site.logo} alt="" width="24" height="24" />
           <span>{site.name}</span>
         </a>
-        <nav aria-label="Enlaces del pie">
-          <ul class="site-footer-links">
-            <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href={whatsapp.href} target="_blank" rel="noopener">Contacto</a></li>
-          </ul>
-        </nav>
+        <div class="site-footer-nav">
+          <nav aria-label="Enlaces del pie">
+            <ul class="site-footer-links">
+              <li><a href="#proyectos">Proyectos</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href={whatsapp.href} target="_blank" rel="noopener">Contacto</a></li>
+            </ul>
+          </nav>
+          <SocialLinks />
+        </div>
       </div>
       <p class="site-footer-copy">
         © {year} {site.name}. Todos los derechos reservados.
