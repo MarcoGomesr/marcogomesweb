@@ -11,8 +11,8 @@ import { projects } from '../data/site';
       <ul class="marquee-group">
         {projects.map((project) => <ProjectCard project={project} />)}
       </ul>
-      <ul class="marquee-group" aria-hidden="true">
-        {projects.map((project) => <ProjectCard project={project} />)}
+      <ul class="marquee-group" aria-hidden="true" inert>
+        {projects.map((project) => <ProjectCard project={project} decorative />)}
       </ul>
     </div>
   </div>

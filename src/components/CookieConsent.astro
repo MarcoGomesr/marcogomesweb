@@ -34,11 +34,6 @@ import { analytics } from '../data/site';
 
     const loadGA = () => {
       if (!gaId || document.getElementById('ga4')) return;
-      const script = document.createElement('script');
-      script.id = 'ga4';
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
-      document.head.appendChild(script);
 
       w.dataLayer = w.dataLayer || [];
       w.gtag = (...args: unknown[]) => {
@@ -46,6 +41,12 @@ import { analytics } from '../data/site';
       };
       w.gtag('js', new Date());
       w.gtag('config', gaId);
+
+      const script = document.createElement('script');
+      script.id = 'ga4';
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(script);
     };
 
     const hide = () => {

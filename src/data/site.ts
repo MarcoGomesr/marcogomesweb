@@ -73,6 +73,7 @@ export const projects: Project[] = [
     tags: ["Ecommerce", "Pedidos online", "Responsive"],
     initials: "PZ",
     image: "pezzo.png",
+    href: "https://pezzomaracay.emprende.ve/",
   },
   {
     client: "London Film Premieres",
@@ -91,14 +92,7 @@ export const projects: Project[] = [
     tags: ["Servicios", "Galería", "Responsive"],
     initials: "YS",
     image: "yorkland.png",
-  },
-  {
-    client: "Atradius",
-    title: "Portal de seguros corporativo",
-    description:
-      "Plataforma compartida por varias aplicaciones: tablas, filtros y formularios de varios pasos con reglas de negocio complejas.",
-    tags: ["React", "TypeScript", "React Query"],
-    initials: "AT",
+    href: "https://yorklandstone.co.uk",
   },
   {
     client: "BBC",

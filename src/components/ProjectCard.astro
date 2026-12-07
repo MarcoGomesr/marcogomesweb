@@ -4,9 +4,10 @@ import type { Project } from '../data/site';
 
 interface Props {
   project: Project;
+  decorative?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, decorative = false } = Astro.props;
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.png', {
   eager: true,
@@ -18,7 +19,7 @@ const cover = project.image
 
 <li class="project">
   {
-    project.href && (
+    !decorative && project.href && (
       <a
         class="project-link"
         href={project.href}
