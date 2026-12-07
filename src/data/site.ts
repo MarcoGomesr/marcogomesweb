@@ -18,12 +18,6 @@ export interface Step {
   description: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  author: string;
-  source?: string;
-}
-
 export const site = {
   name: "Marco Gomes",
   role: "Software Developer",
@@ -129,7 +123,7 @@ export const services: Service[] = [
     icon: "html",
     title: "Webs 100% a medida",
     description:
-      "Nada de plantillas ni copiar y pegar de IA. Escribo y reviso cada línea pensando en tu negocio: +10 años creando webs que funcionan.",
+      "Nada de plantillas genéricas. Me apoyo en la IA, pero reviso cada línea pensando en tu negocio: +10 años creando webs que funcionan.",
   },
   {
     icon: "shield",
@@ -186,7 +180,7 @@ export const process = {
     {
       step: "Paso 1",
       title: "Nos escribes.",
-      description: "Por WhatsApp o por el formulario. Te contestamos el mismo día laborable.",
+      description: "Por WhatsApp o email. Te contestamos el mismo día laborable.",
     },
     {
       step: "Paso 2",
@@ -201,36 +195,22 @@ export const process = {
     {
       step: "Paso 4",
       title: "Funcionando.",
-      description: "WhatsApp y formularios probados desde el primer día.",
+      description: "Satisfacción garantizada desde el primer día.",
     },
   ] satisfies Step[],
+};
+
+export const rating = {
+  value: 4.5,
+  score: "4,5",
 };
 
 export const testimonials = {
   eyebrow: "Reseñas",
   title: "Lo dicen los que ya pagan.",
-  rating: {
-    value: 4.5,
-    score: "4,5",
-    label: "en Google. Y no son de mi madre.",
-    href: "https://www.google.com/search?q=Altea+Seo",
-  },
   items: [
-    {
-      quote:
-        "Súper contentos con el cambio de la web. Los chicos de Altea Seo nos han dejado una página que por fin funciona bien y se ve moderna.",
-      author: "LOMOSSO traiguera",
-      source: "reseña en Google",
-    },
-    {
-      quote:
-        "Son muy profesionales, rápidos, eficaces y entienden a la perfección el proyecto que se les explica. Recomendable 100%.",
-      author: "Katya Platero Burgos",
-    },
-    {
-      quote:
-        "Muy contento con Vicente en su trabajo en mi empresa con Google Maps, llevo un mes y los resultados se van viendo, muy amable, y te ayuda en todo lo que necesites para tu empresa o negocio.",
-      author: "Jose Luis Martin",
-    },
-  ] satisfies Testimonial[],
+    "Súper contentos con el cambio de la web. por fin funciona bien y se ve moderna.",
+    "Muy profesional, entienden a la perfección el proyecto que se les explica. Recomendable 100%",
+    "Muy contento con el trabajo, en un mes ya se ven resultados. Muy atento y te ayuda en todo lo que necesites para tu negocio.",
+  ],
 };

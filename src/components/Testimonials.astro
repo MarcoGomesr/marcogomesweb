@@ -1,6 +1,6 @@
 ---
 import Stars from './Stars.astro';
-import { testimonials } from '../data/site';
+import { rating, testimonials } from '../data/site';
 ---
 
 <section class="section section--reviews" id="resenas" aria-labelledby="reviews-title">
@@ -8,23 +8,16 @@ import { testimonials } from '../data/site';
   <h2 class="reviews-title" id="reviews-title">{testimonials.title}</h2>
 
   <p class="reviews-rating">
-    <Stars value={testimonials.rating.value} />
-    <span class="reviews-score">{testimonials.rating.score}</span>
-    <a class="reviews-link" href={testimonials.rating.href} target="_blank" rel="noopener">
-      {testimonials.rating.label} <span aria-hidden="true">↗</span>
-    </a>
+    <Stars value={rating.value} />
+    <span class="reviews-score">{rating.score}</span>
   </p>
 
   <ul class="reviews-grid">
     {
-      testimonials.items.map((item) => (
+      testimonials.items.map((quote) => (
         <li class="review">
           <figure class="review-figure">
-            <blockquote class="review-quote">«{item.quote}»</blockquote>
-            <figcaption class="review-meta">
-              <cite class="review-author">{item.author}</cite>
-              {item.source && <span class="review-source">{item.source}</span>}
-            </figcaption>
+            <blockquote class="review-quote">«{quote}»</blockquote>
           </figure>
         </li>
       ))

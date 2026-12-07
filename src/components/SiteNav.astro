@@ -4,7 +4,7 @@ import { site, whatsapp } from '../data/site';
 const links = [
   { label: 'Proyectos', href: '#proyectos', external: false },
   { label: 'Servicios', href: '#servicios', external: false },
-  { label: 'Contacto', href: whatsapp.href, external: true },
+  { label: 'Contacto', href: whatsapp.href, external: true, cta: true },
 ];
 ---
 
@@ -23,6 +23,7 @@ const links = [
             <li>
               <a
                 href={link.href}
+                class={link.cta ? 'nav-cta' : undefined}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener' : undefined}
               >

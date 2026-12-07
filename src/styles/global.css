@@ -206,6 +206,21 @@ button {
   color: var(--accent);
 }
 
+.nav-links a.nav-cta {
+  padding: 6px 14px;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.nav-links a.nav-cta:hover {
+  color: #ffffff;
+  background: var(--accent);
+}
+
 /* Page shell */
 
 .page {
@@ -258,6 +273,13 @@ button {
   justify-content: center;
   gap: 12px;
   margin-top: 28px;
+}
+
+.hero-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
 }
 
 /* Buttons */
@@ -531,17 +553,6 @@ button {
   color: var(--ink);
 }
 
-.reviews-link {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: color 0.2s ease;
-}
-
-.reviews-link:hover {
-  color: var(--accent);
-}
-
 .stars {
   display: inline-flex;
   gap: 2px;
@@ -561,25 +572,6 @@ button {
   font-size: 13.5px;
   line-height: 1.6;
   color: var(--text);
-}
-
-.review-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-}
-
-.review-author {
-  font-size: 13px;
-  font-weight: 600;
-  font-style: normal;
-  color: var(--ink);
-}
-
-.review-source {
-  font-size: 12px;
-  color: var(--muted);
 }
 
 /* Projects marquee */
@@ -991,5 +983,91 @@ button {
   .process-steps,
   .reviews-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Floating WhatsApp */
+
+.whatsapp-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(26, 33, 40, 0.22);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.whatsapp-fab:hover {
+  background: var(--whatsapp-deep);
+  transform: translateY(-2px);
+}
+
+.whatsapp-fab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.whatsapp-fab svg {
+  width: 30px;
+  height: 30px;
+}
+
+.whatsapp-fab-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-fab-dot {
+    animation: whatsapp-dot 1.8s ease-out infinite;
+  }
+}
+
+@keyframes whatsapp-dot {
+  0% {
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+
+  70% {
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 10px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@media (max-width: 729px) {
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .whatsapp-fab svg {
+    width: 28px;
+    height: 28px;
   }
 }

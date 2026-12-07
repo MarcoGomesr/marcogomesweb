@@ -1,10 +1,15 @@
 ---
-import { hero } from '../data/site';
+import Stars from './Stars.astro';
+import { hero, rating } from '../data/site';
 ---
 
 <div class="header">
   <h1 class="headline">{hero.headline}</h1>
   <p class="subheadline">{hero.subheadline}</p>
+
+  <p class="hero-rating">
+    <Stars value={rating.value} />
+  </p>
 
   <div class="hero-actions">
     <a class="btn btn--primary" href={hero.primary.href} target="_blank" rel="noopener">
