@@ -43,7 +43,6 @@ export const hero = {
   subheadline:
     "+10 años creando webs a medida, modernas y rápidas. Tecnología de alta calidad para negocios pequeños.",
   primary: { label: "Empezar proyecto", href: whatsapp.href },
-  secondary: { label: "Ver proyectos", href: "#proyectos" },
 };
 
 export const cta = {
