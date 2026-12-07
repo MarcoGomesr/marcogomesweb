@@ -37,10 +37,14 @@
     background-color 0.2s ease;
 }
 
-.skip-link:focus {
+.skip-link:focus-visible {
   top: 6px;
   transform: translateY(-2px);
   background: var(--accent-deep);
+}
+
+.main:focus {
+  outline: none;
 }
 
 html {
@@ -209,7 +213,7 @@ button {
 .nav-links a.nav-cta {
   padding: 6px 14px;
   color: var(--accent);
-  border: 1px solid var(--accent);
+  border: 2px solid var(--accent);
   border-radius: 9px;
   transition:
     color 0.2s ease,
@@ -578,6 +582,7 @@ button {
 
 .marquee {
   width: 100%;
+  padding: 8px 0 28px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
@@ -654,6 +659,12 @@ button {
   transform: translateY(-4px);
   border-color: #c8d6e0;
   box-shadow: 0 16px 32px rgba(26, 33, 40, 0.08);
+}
+
+.project:has(.project-link:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .project-cover {
