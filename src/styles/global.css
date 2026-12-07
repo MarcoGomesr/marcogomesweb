@@ -417,6 +417,171 @@ button {
   width: 100%;
 }
 
+/* Problem, process and reviews */
+
+.problem-lead,
+.process-title,
+.reviews-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.problem-text {
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  width: 100%;
+}
+
+.section-note {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.problem-list,
+.process-steps,
+.reviews-grid {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.process-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reviews-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.problem-item,
+.step,
+.review-figure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.problem-number {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-deep);
+}
+
+.problem-item-title,
+.step-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.problem-item-text,
+.step-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.reviews-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.reviews-score {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reviews-link {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease;
+}
+
+.reviews-link:hover {
+  color: var(--accent);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--line);
+}
+
+.star {
+  color: var(--line);
+}
+
+.star--full {
+  color: var(--accent);
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.review-author {
+  font-size: 13px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink);
+}
+
+.review-source {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* Projects marquee */
 
 .marquee {
@@ -820,5 +985,11 @@ button {
 
   .project {
     flex: 0 0 245px;
+  }
+
+  .problem-list,
+  .process-steps,
+  .reviews-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -6,6 +6,9 @@ import ProjectsCarousel from '../components/ProjectsCarousel.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import SocialLinks from '../components/SocialLinks.astro';
+import Problems from '../components/Problems.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { site, services, cta, whatsapp } from '../data/site';
 
 const year = new Date().getFullYear();
@@ -34,6 +37,10 @@ const year = new Date().getFullYear();
           }
         </ul>
       </section>
+
+      <Problems />
+      <Process />
+      <Testimonials />
 
       <section class="cta" aria-labelledby="cta-title">
         <h2 class="cta-title" id="cta-title">{cta.title}</h2>

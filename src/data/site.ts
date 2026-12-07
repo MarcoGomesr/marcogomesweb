@@ -12,6 +12,18 @@ export interface Service {
   description: string;
 }
 
+export interface Step {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface Testimonial {
+  quote: string;
+  author: string;
+  source?: string;
+}
+
 export const site = {
   name: "Marco Gomes",
   role: "Software Developer",
@@ -138,3 +150,87 @@ export const services: Service[] = [
       "Trabajo con el corazón, reviso todo yo mismo y estoy al otro lado cuando me necesitas. Mi objetivo es que acabes encantado.",
   },
 ];
+
+export const problem = {
+  eyebrow: "Seamos sinceros",
+  lead: "Tu negocio es bueno. Tu Web no lo cuenta.",
+  text: "El cliente te busca en el móvil, mira dos o tres resultados y decide en segundos. Si tu Web no le convence, no te llama para preguntar: se va con el siguiente.",
+  cta: { label: "Quiero una Web que sí lo cuente", href: whatsapp.href },
+  ctaNote: "O, si lo prefieres, escríbenos por WhatsApp.",
+  items: [
+    {
+      number: "01",
+      title: "No tienes Web.",
+      description: "Quien te busca en Google encuentra a los que sí la tienen.",
+    },
+    {
+      number: "02",
+      title: "Tienes una Web de hace años.",
+      description: "Se ve antigua, en el móvil peor, y transmite lo contrario de lo que eres.",
+    },
+    {
+      number: "03",
+      title: "Tu Web no deja escribirte.",
+      description:
+        "Sin WhatsApp a mano o con un formulario que falla, el cliente que quería contactarte se cansa.",
+    },
+  ],
+};
+
+export const process = {
+  eyebrow: "Cómo funciona",
+  title: "De tu mensaje a tu Web.",
+  cta: { label: "Empezar por el paso 1", href: whatsapp.href },
+  ctaNote: "Sin compromiso. O escríbenos por WhatsApp.",
+  steps: [
+    {
+      step: "Paso 1",
+      title: "Nos escribes.",
+      description: "Por WhatsApp o por el formulario. Te contestamos el mismo día laborable.",
+    },
+    {
+      step: "Paso 2",
+      title: "Precio cerrado.",
+      description: "Antes de empezar, con la cifra delante. Nada que no se haya hablado.",
+    },
+    {
+      step: "Paso 3",
+      title: "La montamos.",
+      description: "De unos días a cuatro semanas, según las páginas y el contenido.",
+    },
+    {
+      step: "Paso 4",
+      title: "Funcionando.",
+      description: "WhatsApp y formularios probados desde el primer día.",
+    },
+  ] satisfies Step[],
+};
+
+export const testimonials = {
+  eyebrow: "Reseñas",
+  title: "Lo dicen los que ya pagan.",
+  rating: {
+    value: 4.5,
+    score: "4,5",
+    label: "en Google. Y no son de mi madre.",
+    href: "https://www.google.com/search?q=Altea+Seo",
+  },
+  items: [
+    {
+      quote:
+        "Súper contentos con el cambio de la web. Los chicos de Altea Seo nos han dejado una página que por fin funciona bien y se ve moderna.",
+      author: "LOMOSSO traiguera",
+      source: "reseña en Google",
+    },
+    {
+      quote:
+        "Son muy profesionales, rápidos, eficaces y entienden a la perfección el proyecto que se les explica. Recomendable 100%.",
+      author: "Katya Platero Burgos",
+    },
+    {
+      quote:
+        "Muy contento con Vicente en su trabajo en mi empresa con Google Maps, llevo un mes y los resultados se van viendo, muy amable, y te ayuda en todo lo que necesites para tu empresa o negocio.",
+      author: "Jose Luis Martin",
+    },
+  ] satisfies Testimonial[],
+};

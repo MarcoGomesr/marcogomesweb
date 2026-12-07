@@ -1,0 +1,30 @@
+---
+import { problem } from '../data/site';
+---
+
+<section class="section section--problem" id="por-que" aria-labelledby="problem-title">
+  <p class="section-title">{problem.eyebrow}</p>
+  <h2 class="problem-lead" id="problem-title">{problem.lead}</h2>
+  <p class="problem-text">{problem.text}</p>
+
+  <ul class="problem-list">
+    {
+      problem.items.map((item) => (
+        <li class="problem-item">
+          <span class="problem-number" aria-hidden="true">
+            {item.number}
+          </span>
+          <h3 class="problem-item-title">{item.title}</h3>
+          <p class="problem-item-text">{item.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="section-actions">
+    <a class="btn btn--primary" href={problem.cta.href} target="_blank" rel="noopener">
+      {problem.cta.label}
+    </a>
+    <p class="section-note">{problem.ctaNote}</p>
+  </div>
+</section>
