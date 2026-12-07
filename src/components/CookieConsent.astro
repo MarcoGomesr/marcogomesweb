@@ -1,0 +1,96 @@
+---
+import { analytics } from '../data/site';
+---
+
+<div
+  class="cookie-consent"
+  role="dialog"
+  aria-modal="false"
+  aria-label="Consentimiento de cookies"
+  aria-live="polite"
+  data-ga-id={analytics.gaId}
+  hidden
+>
+  <p class="cookie-consent-text">
+    Uso Google Analytics para entender cómo se usa la web y mejorarla. ¿Aceptas las cookies de
+    análisis? Si rechazas, no se cargará nada.
+  </p>
+  <div class="cookie-consent-actions">
+    <button type="button" class="btn btn--primary" data-consent="granted">Aceptar</button>
+    <button type="button" class="btn btn--light" data-consent="denied">Rechazar</button>
+  </div>
+</div>
+
+<script>
+  const CONSENT_KEY = 'cookie-consent';
+  const root = document.querySelector<HTMLElement>('.cookie-consent');
+
+  if (root) {
+    const gaId = root.dataset.gaId ?? '';
+    const w = window as unknown as {
+      dataLayer: unknown[];
+      gtag: (...args: unknown[]) => void;
+    };
+
+    const loadGA = () => {
+      if (!gaId || document.getElementById('ga4')) return;
+      const script = document.createElement('script');
+      script.id = 'ga4';
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+      document.head.appendChild(script);
+
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = (...args: unknown[]) => {
+        w.dataLayer.push(args);
+      };
+      w.gtag('js', new Date());
+      w.gtag('config', gaId);
+    };
+
+    const hide = () => {
+      root.hidden = true;
+      document.documentElement.classList.remove('consent-open');
+    };
+
+    const show = () => {
+      root.hidden = false;
+      document.documentElement.classList.add('consent-open');
+      document.documentElement.style.setProperty('--consent-h', `${root.offsetHeight}px`);
+    };
+
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(CONSENT_KEY);
+    } catch {
+      stored = null;
+    }
+
+    if (stored === 'granted') loadGA();
+    else if (stored !== 'denied') show();
+
+    root.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-consent]');
+      if (!button) return;
+      const choice = button.dataset.consent;
+      try {
+        localStorage.setItem(CONSENT_KEY, choice ?? 'denied');
+      } catch {
+        /* almacenamiento no disponible */
+      }
+      if (choice === 'granted') {
+        loadGA();
+      } else {
+        (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
+      }
+      hide();
+    });
+
+    document.querySelectorAll('[data-consent-open]').forEach((trigger) => {
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        show();
+      });
+    });
+  }
+</script>

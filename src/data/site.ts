@@ -48,6 +48,10 @@ export const github = {
   href: "https://github.com/MarcoGomesr",
 };
 
+export const analytics = {
+  gaId: "G-W9HM9GXHHK",
+};
+
 export const hero = {
   headline: "Transformo visitas en clientes",
   subheadline:
