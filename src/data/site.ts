@@ -4,6 +4,8 @@ export interface Project {
   description: string;
   tags: string[];
   initials: string;
+  image?: string;
+  href?: string;
 }
 
 export interface Service {
@@ -22,7 +24,6 @@ export const site = {
   name: "Marco Gomes",
   role: "Software Developer",
   website: { label: "marcogomesweb.com", href: "http://marcogomesweb.com/" },
-  logo: "/images/logo-mark.png",
   title: "Marco Gomes — Software Developer",
   description:
     "Desarrollo páginas web a medida, modernas y rápidas para convertir visitas en clientes.",
@@ -67,6 +68,25 @@ export const projects: Project[] = [
       "Tienda online para pedir pizzas estofadas en Maracay: catálogo, carrito y pedidos, pensada para convertir cada visita en una venta.",
     tags: ["Ecommerce", "Pedidos online", "Responsive"],
     initials: "PZ",
+    image: "pezzo.png",
+  },
+  {
+    client: "London Film Premieres",
+    title: "Guía de estrenos en Londres",
+    description:
+      "Sitio de contenidos sobre estrenos de cine en Londres: calendario, venues y guías para no perderse ningún evento en la alfombra roja.",
+    tags: ["Contenido", "SEO", "Responsive"],
+    initials: "LF",
+    image: "london.png",
+  },
+  {
+    client: "Yorkland Stone",
+    title: "Restauración de piedra natural",
+    description:
+      "Web para una empresa de restauración de piedra en Londres: servicios, galería de trabajos y solicitud de presupuesto.",
+    tags: ["Servicios", "Galería", "Responsive"],
+    initials: "YS",
+    image: "yorkland.png",
   },
   {
     client: "Atradius",
@@ -77,36 +97,14 @@ export const projects: Project[] = [
     initials: "AT",
   },
   {
-    client: "Conpend",
-    title: "Panel de gestión de datos",
-    description:
-      "Aplicación interna con flujos asíncronos y datos en tiempo real, cubierta con pruebas unitarias y end-to-end.",
-    tags: ["React", "Redux-Saga", "Playwright"],
-    initials: "CP",
-  },
-  {
     client: "BBC",
     title: "Productos digitales de medios",
     description:
       "Interfaces de alto tráfico para clientes de medios, con arquitectura de componentes reutilizable y carga optimizada.",
     tags: ["React", "GraphQL", "Webpack"],
     initials: "BB",
-  },
-  {
-    client: "Google",
-    title: "Campañas y micrositios",
-    description:
-      "Desarrollo de experiencias web a medida para lanzamientos de producto, cuidadas al detalle en rendimiento y responsive.",
-    tags: ["React", "SCSS", "Performance"],
-    initials: "GO",
-  },
-  {
-    client: "Vodafone",
-    title: "Portal de clientes",
-    description:
-      "Rediseño de un portal de autoservicio: navegación más clara, componentes accesibles y despliegues continuos.",
-    tags: ["React", "Design System", "CI/CD"],
-    initials: "VO",
+    image: "bbc.png",
+    href: "http://bbc.co.uk/",
   },
   {
     client: "Open Ecommerce",
@@ -115,6 +113,8 @@ export const projects: Project[] = [
       "Comercio electrónico con catálogo, pagos y panel de administración, optimizado para móvil y buscadores.",
     tags: ["PHP", "WordPress", "Responsive"],
     initials: "OE",
+    image: "open-ecommerce.png",
+    href: "https://www.open-ecommerce.org/",
   },
 ];
 
