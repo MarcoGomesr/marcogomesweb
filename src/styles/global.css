@@ -343,6 +343,10 @@ button {
   outline-offset: 2px;
 }
 
+.btn--whatsapp svg {
+  stroke: #ffffff;
+}
+
 .btn--whatsapp-outline {
   background: #ffffff;
   border: 1.5px solid var(--whatsapp-strong);
@@ -1055,7 +1059,7 @@ button {
   height: 56px;
   border-radius: 50%;
   background: var(--whatsapp);
-  color: var(--ink);
+  color: #ffffff;
   box-shadow: 0 8px 24px rgba(26, 33, 40, 0.22);
   transition:
     background-color 0.2s ease,
