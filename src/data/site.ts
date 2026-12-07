@@ -29,15 +29,16 @@ export const whatsapp = {
 };
 
 export const hero = {
-  headline: "Transformo visitas en clientes a través de páginas web",
+  headline: "Transformo visitas en clientes",
   subheadline:
-    "+10 años Desarrollando soluciones a medida, modernas y rápidas para potenciar el alcance digital de tu negocio.",
-  primary: { label: "Impulsar mi proyecto", href: whatsapp.href },
+    "+10 años creando webs a medida, modernas y rápidas. Tecnología de alta calidad para negocios pequeños.",
+  primary: { label: "Empezar proyecto", href: whatsapp.href },
+  secondary: { label: "Ver proyectos", href: "#proyectos" },
 };
 
 export const cta = {
-  title: "¿Llevamos tu marca al siguiente nivel?",
-  text: "Ayudo a profesionales a crear webs que reflejan su esencia. Tecnología y diseño a la altura de tu trabajo, impulsando tu proyecto hacia adelante.",
+  title: "¿Listo para dar el siguiente paso?",
+  text: "Converso visitas en clientes con webs que reflejan tu esencia y convierten interesados en conversaciones por WhatsApp.",
 };
 
 export const projects: Project[] = [
