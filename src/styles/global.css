@@ -328,18 +328,18 @@ button {
 }
 
 .btn--whatsapp {
-  background: var(--whatsapp-strong);
-  color: #ffffff;
-  border-color: var(--whatsapp-strong);
+  background: var(--whatsapp);
+  color: var(--ink);
+  border-color: var(--whatsapp);
 }
 
 .btn--whatsapp:hover {
-  background: var(--whatsapp-strong-deep);
+  background: var(--whatsapp-deep);
   transform: translateY(-1px);
 }
 
 .btn--whatsapp:focus-visible {
-  outline: 2px solid var(--whatsapp-strong-deep);
+  outline: 2px solid var(--whatsapp-deep);
   outline-offset: 2px;
 }
 
@@ -1054,8 +1054,8 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--whatsapp-strong);
-  color: #ffffff;
+  background: var(--whatsapp);
+  color: var(--ink);
   box-shadow: 0 8px 24px rgba(26, 33, 40, 0.22);
   transition:
     background-color 0.2s ease,
@@ -1063,7 +1063,7 @@ button {
 }
 
 .whatsapp-fab:hover {
-  background: var(--whatsapp-strong-deep);
+  background: var(--whatsapp-deep);
   transform: translateY(-2px);
 }
 
