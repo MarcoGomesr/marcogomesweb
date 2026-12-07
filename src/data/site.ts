@@ -22,10 +22,13 @@ export const site = {
     "Desarrollo páginas web a medida, modernas y rápidas para convertir visitas en clientes.",
 };
 
+const WHATSAPP_NUMBER = "34603041952";
+const WHATSAPP_MESSAGE = "Hola Marco, quiero información sobre una web para mi negocio.";
+
 export const whatsapp = {
   label: "Abrir WhatsApp",
   number: "+34 603 041 952",
-  href: "https://wa.me/34603041952",
+  href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
 };
 
 export const email = {
