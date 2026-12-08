@@ -1,19 +1,15 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SiteNav from '../components/SiteNav.astro';
 import Header from '../components/Header.astro';
 import ProjectsCarousel from '../components/ProjectsCarousel.astro';
 import Icon from '../components/Icon.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
-import SocialLinks from '../components/SocialLinks.astro';
 import Problems from '../components/Problems.astro';
 import Process from '../components/Process.astro';
 import Testimonials from '../components/Testimonials.astro';
-import { site, services, cta, whatsapp } from '../data/site';
-import logo from '../assets/logo-mark.png';
-
-const year = new Date().getFullYear();
+import SiteFooter from '../components/SiteFooter.astro';
+import { site, services, cta } from '../data/site';
 ---
 
 <Base title={site.title} description={site.description}>
@@ -55,30 +51,5 @@ const year = new Date().getFullYear();
     </main>
   </div>
 
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div class="site-footer-top">
-        <a class="site-footer-brand" href="#top">
-          <Image src={logo} alt="" width={24} height={24} />
-          <span>{site.name}</span>
-        </a>
-        <div class="site-footer-nav">
-          <nav aria-label="Enlaces del pie">
-            <ul class="site-footer-links">
-              <li><a href="#proyectos">Proyectos</a></li>
-              <li><a href="#servicios">Servicios</a></li>
-              <li><a href={whatsapp.href} target="_blank" rel="noopener">Contacto</a></li>
-              <li>
-                <button type="button" class="footer-link-btn" data-consent-open>Cookies</button>
-              </li>
-            </ul>
-          </nav>
-          <SocialLinks />
-        </div>
-      </div>
-      <p class="site-footer-copy">
-        © {year} {site.name}. Todos los derechos reservados.
-      </p>
-    </div>
-  </footer>
+  <SiteFooter />
 </Base>

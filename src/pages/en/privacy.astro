@@ -1,0 +1,231 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { legal } from '../../data/legal';
+---
+
+<Legal
+  title="Privacy Policy"
+  description="How personal data is handled when you visit marcogomesweb.com."
+  lang="en"
+  altHref="/privacidad"
+>
+  <p>
+    This Privacy Policy explains how personal information is handled when you visit
+    <strong>{legal.website}</strong>.
+  </p>
+
+  <h2>1. Data Controller</h2>
+  <p>The person responsible for processing personal data on this website is:</p>
+  <ul>
+    <li><strong>Name:</strong> {legal.controller}</li>
+    <li><strong>Website:</strong> <a href={legal.website}>{legal.website}</a></li>
+    <li><strong>Address:</strong> {legal.location.en}</li>
+    <li><strong>Contact email:</strong> <a href={legal.emailHref}>{legal.email}</a></li>
+  </ul>
+  <p>
+    For privacy-related questions or requests, please contact me using the email address above.
+  </p>
+
+  <h2>2. Personal Information We Collect</h2>
+  <p>
+    This website is a personal site. I do not operate user registration, accounts, newsletters,
+    online purchases or contact forms.
+  </p>
+  <p>
+    I do not intentionally collect visitors' names, email addresses, telephone numbers, postal
+    addresses or payment information.
+  </p>
+  <p>
+    However, when you visit the website, certain technical and analytical information may be
+    collected through Google Analytics 4, including:
+  </p>
+  <ul>
+    <li>Pages visited and interactions with the website.</li>
+    <li>Date, time and duration of visits.</li>
+    <li>Browser type and version.</li>
+    <li>Operating system and device information.</li>
+    <li>Approximate geographical location, such as country, region or city.</li>
+    <li>Online identifiers and analytics cookies used to distinguish visitors and sessions.</li>
+  </ul>
+  <p>
+    Google Analytics does not log or store individual IP addresses from visitors in the EU, although
+    it uses IP information temporarily to derive approximate geographical information.
+  </p>
+
+  <h2>3. Why We Use Personal Information</h2>
+  <p>Information collected through Google Analytics is used to:</p>
+  <ul>
+    <li>Understand how visitors use the website.</li>
+    <li>Measure website traffic and performance.</li>
+    <li>Identify popular pages and content.</li>
+    <li>Improve website functionality and user experience.</li>
+  </ul>
+  <p>
+    I do not use this information to send marketing emails, create advertising profiles or sell
+    personal information.
+  </p>
+
+  <h2>4. Legal Basis for Processing</h2>
+  <p>
+    The legal basis for processing analytics information is <strong>consent</strong>, where required
+    under applicable data protection and cookie legislation.
+  </p>
+  <p>
+    Google Analytics cookies and similar tracking technologies are only activated after the visitor
+    has provided the required consent.
+  </p>
+  <p>
+    Visitors can withdraw or change their consent at any time through the website's cookie settings.
+  </p>
+
+  <h2>5. Google Analytics 4</h2>
+  <p>
+    This website uses Google Analytics 4 (GA4), a web analytics service provided by Google.
+  </p>
+  <p>
+    Google Analytics helps understand how visitors interact with the website by collecting usage and
+    technical information through cookies and similar technologies.
+  </p>
+  <p>
+    Google may process information in accordance with its own privacy and data protection terms.
+  </p>
+  <p>For more information, please consult:</p>
+  <ul>
+    <li>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+        >Google Privacy Policy</a
+      >
+    </li>
+    <li>
+      <a
+        href="https://marketingplatform.google.com/about/analytics/terms/us/"
+        target="_blank"
+        rel="noopener">Google Analytics Terms of Service</a
+      >
+    </li>
+  </ul>
+
+  <h2>6. Sharing Information with Third Parties</h2>
+  <p>I do not sell, rent or commercially distribute visitors' personal information.</p>
+  <p>
+    However, certain information may be processed by third-party service providers necessary for
+    operating and analysing the website.
+  </p>
+  <p>
+    <strong>Google LLC / Google Ireland Limited.</strong> Google provides Google Analytics 4 and
+    processes analytics information on behalf of, or in connection with, the website's use of its
+    services, subject to the applicable Google terms.
+  </p>
+  <p>
+    <strong>{legal.hosting}.</strong> The website is hosted on {legal.hosting}, which may log
+    technical request data (such as IP addresses and access logs) for security and service operation
+    purposes.
+  </p>
+  <p>
+    Depending on the applicable arrangements, information may be processed outside the European
+    Economic Area. Where international transfers occur, the relevant legal safeguards under GDPR
+    Chapter V must apply.
+  </p>
+
+  <h2>7. Data Retention</h2>
+  <p>
+    Analytics information is retained according to the retention settings configured in Google
+    Analytics.
+  </p>
+  <p>
+    Google Analytics provides configurable data retention periods. Information may also be retained
+    in aggregated statistical reports.
+  </p>
+  <p>
+    I do not maintain a separate database of visitors' personal information through this website.
+  </p>
+
+  <h2>8. Cookies</h2>
+  <p>
+    This website uses Google Analytics cookies to understand website traffic and visitor
+    interactions.
+  </p>
+  <p>These cookies are not strictly necessary for the basic operation of the website.</p>
+  <p>
+    Visitors can accept or reject analytics cookies through the cookie consent mechanism displayed
+    on the website.
+  </p>
+  <p>
+    For more information about the cookies used, their purposes and how to manage preferences,
+    please refer to the website's <a href="/en/cookies">Cookie Policy</a>.
+  </p>
+
+  <h2>9. Your Data Protection Rights</h2>
+  <p>
+    Under the General Data Protection Regulation (GDPR), individuals in the European Economic Area
+    have rights regarding their personal information, including:
+  </p>
+  <ul>
+    <li><strong>Right of access:</strong> request information about personal data being processed.</li>
+    <li>
+      <strong>Right to rectification:</strong> request correction of inaccurate information.
+    </li>
+    <li>
+      <strong>Right to erasure:</strong> request deletion of personal information where applicable.
+    </li>
+    <li>
+      <strong>Right to restriction:</strong> request restriction of processing in certain
+      circumstances.
+    </li>
+    <li>
+      <strong>Right to object:</strong> object to certain types of processing where applicable.
+    </li>
+    <li>
+      <strong>Right to data portability:</strong> request personal information in a portable format
+      where applicable.
+    </li>
+    <li>
+      <strong>Right to withdraw consent:</strong> withdraw consent at any time without affecting the
+      lawfulness of processing before withdrawal.
+    </li>
+  </ul>
+  <p>To exercise these rights, contact me using the contact details provided in Section 1.</p>
+  <p>
+    You also have the right to lodge a complaint with the Spanish Data Protection Agency (AEPD):
+    <a href="https://www.aepd.es/" target="_blank" rel="noopener">https://www.aepd.es/</a>
+  </p>
+
+  <h2>10. Data Security</h2>
+  <p>
+    Reasonable technical and organisational measures are used to protect information processed
+    through the website against unauthorised access, alteration, disclosure or destruction.
+  </p>
+  <p>
+    However, no method of transmitting or storing information online can be guaranteed to be
+    completely secure.
+  </p>
+
+  <h2>11. External Links</h2>
+  <p>This website may contain links to external websites or third-party services.</p>
+  <p>
+    I am not responsible for the privacy practices, content or security of external websites.
+    Visitors should review the privacy policies of those websites before providing personal
+    information.
+  </p>
+
+  <h2>12. Changes to This Privacy Policy</h2>
+  <p>
+    This Privacy Policy may be updated from time to time to reflect changes in the website,
+    analytics services or applicable legal requirements.
+  </p>
+  <p>
+    Any updates will be published on this page, together with the revised update date.
+  </p>
+
+  <h2>13. Contact</h2>
+  <p>
+    For questions about this Privacy Policy or the processing of personal information, please
+    contact:
+  </p>
+  <ul>
+    <li><strong>{legal.controller}</strong></li>
+    <li>Website: <a href={legal.website}>{legal.website}</a></li>
+    <li>Email: <a href={legal.emailHref}>{legal.email}</a></li>
+    <li>Address: {legal.location.en}</li>
+  </ul>
+</Legal>

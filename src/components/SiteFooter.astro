@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import SocialLinks from './SocialLinks.astro';
+import logo from '../assets/logo-mark.png';
+import { site, whatsapp } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const legalLinks = [
+  { label: 'Privacidad', href: '/privacidad' },
+  { label: 'Cookies', href: '/cookies' },
+  { label: 'Aviso legal', href: '/aviso-legal' },
+  { label: 'Términos', href: '/terminos' },
+];
+---
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-top">
+      <a class="site-footer-brand" href="/">
+        <Image src={logo} alt="" width={24} height={24} />
+        <span>{site.name}</span>
+      </a>
+      <div class="site-footer-nav">
+        <nav aria-label="Enlaces del pie">
+          <ul class="site-footer-links">
+            <li><a href="/#proyectos">Proyectos</a></li>
+            <li><a href="/#servicios">Servicios</a></li>
+            <li><a href={whatsapp.href} target="_blank" rel="noopener">Contacto</a></li>
+          </ul>
+        </nav>
+        <SocialLinks />
+      </div>
+    </div>
+    <nav class="site-footer-legal" aria-label="Enlaces legales">
+      <ul class="site-footer-links site-footer-links--legal">
+        {
+          legalLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+        <li>
+          <button type="button" class="footer-link-btn" data-consent-open>
+            Preferencias de cookies
+          </button>
+        </li>
+      </ul>
+    </nav>
+    <p class="site-footer-copy">
+      © {year} {site.name}. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>

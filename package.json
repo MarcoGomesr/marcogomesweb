@@ -16,6 +16,7 @@
     "typecheck": "vp check --no-fmt --no-lint"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/source-sans-3": "^5.3.2",
     "astro": "^7.4.14"
   },

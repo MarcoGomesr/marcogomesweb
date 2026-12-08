@@ -1,0 +1,92 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { legal } from '../data/legal';
+---
+
+<Legal
+  title="Términos y Condiciones"
+  description="Términos y condiciones de uso del sitio marcogomesweb.com."
+  lang="es"
+  altHref="/en/terms"
+>
+  <p>
+    Estos Términos y Condiciones regulan el uso del sitio web <strong>{legal.website}</strong>. Al
+    acceder y utilizar el sitio, aceptas estas condiciones.
+  </p>
+
+  <h2>1. Objeto del sitio</h2>
+  <p>
+    El sitio web es un espacio personal e informativo que presenta el trabajo, la experiencia y los
+    servicios de desarrollo web a medida de {legal.controller}. El contenido es meramente
+    informativo y no constituye una oferta contractual vinculante.
+  </p>
+
+  <h2>2. Uso del sitio</h2>
+  <p>Te comprometes a utilizar el sitio de forma lícita y a no:</p>
+  <ul>
+    <li>Realizar actividades que puedan dañar, sobrecargar o interrumpir el sitio.</li>
+    <li>Intentar acceder a áreas restringidas o a sistemas sin autorización.</li>
+    <li>Copiar o reutilizar el contenido sin autorización expresa.</li>
+  </ul>
+
+  <h2>3. Propiedad intelectual</h2>
+  <p>
+    Todos los contenidos del sitio (textos, diseño, logotipos, código y elementos gráficos) están
+    protegidos por derechos de propiedad intelectual e industrial. Su reproducción, distribución o
+    transformación sin autorización está prohibida.
+  </p>
+
+  <h2>4. Servicios y presupuestos</h2>
+  <p>
+    La información sobre servicios publicada en el sitio es orientativa. Cualquier proyecto se
+    formaliza mediante un acuerdo o presupuesto específico entre las partes, que prevalecerá sobre
+    el contenido de este sitio.
+  </p>
+
+  <h2>5. Ausencia de garantías</h2>
+  <p>
+    El sitio se ofrece "tal cual" y "según disponibilidad", sin garantías de ningún tipo, expresas
+    o implícitas, incluidas la disponibilidad ininterrumpida, la ausencia de errores o la idoneidad
+    para un fin concreto.
+  </p>
+
+  <h2>6. Limitación de responsabilidad</h2>
+  <p>
+    En la medida permitida por la ley, {legal.controller} no será responsable de daños indirectos,
+    incidentales o consecuentes derivados del uso o de la imposibilidad de uso del sitio web.
+  </p>
+
+  <h2>7. Enlaces externos</h2>
+  <p>
+    El sitio puede contener enlaces a sitios de terceros. No soy responsable de su contenido,
+    disponibilidad o políticas. El acceso a dichos enlaces se realiza bajo tu propia
+    responsabilidad.
+  </p>
+
+  <h2>8. Protección de datos y cookies</h2>
+  <p>
+    El tratamiento de datos personales se rige por la
+    <a href="/privacidad">Política de Privacidad</a> y el uso de cookies por la
+    <a href="/cookies">Política de Cookies</a>.
+  </p>
+
+  <h2>9. Cambios en los términos</h2>
+  <p>
+    Estos Términos y Condiciones pueden modificarse en cualquier momento. Las modificaciones se
+    publicarán en esta página con la fecha de actualización revisada y serán aplicables desde su
+    publicación.
+  </p>
+
+  <h2>10. Legislación aplicable y jurisdicción</h2>
+  <p>
+    Estos términos se rigen por la legislación española. Para cualquier controversia, las partes se
+    someten a los juzgados y tribunales del domicilio del titular, salvo que la normativa aplicable
+    disponga otra cosa.
+  </p>
+
+  <h2>11. Contacto</h2>
+  <p>
+    Para cualquier consulta sobre estos Términos y Condiciones, escríbeme a
+    <a href={legal.emailHref}>{legal.email}</a>.
+  </p>
+</Legal>
