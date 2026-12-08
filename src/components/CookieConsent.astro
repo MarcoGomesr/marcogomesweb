@@ -38,8 +38,10 @@ import { analytics } from '../data/site';
       if (!gaId || document.getElementById('ga4')) return;
 
       w.dataLayer = w.dataLayer || [];
-      w.gtag = (...args: unknown[]) => {
-        w.dataLayer.push(args);
+      w.gtag = function () {
+        // gtag.js requiere el objeto `arguments`; un Array plano se ignora y
+        // el comando `config` nunca se ejecuta (no se envía ningún hit a GA4).
+        w.dataLayer.push(arguments);
       };
       w.gtag('consent', 'default', {
         ad_storage: 'denied',
