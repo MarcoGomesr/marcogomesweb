@@ -33,7 +33,7 @@ export const about = {
   items: [
     {
       title: "+10 years as a software developer.",
-      text: "Most of my work is React, Next.js and TypeScript. I also use agentic AI tools to ship and learn faster.",
+      text: "Most of my work is React, Next.js and TypeScript. using agentic AI tools to ship and learn faster.",
     },
   ] as Item[],
   socials: [
