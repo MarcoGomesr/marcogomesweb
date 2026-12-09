@@ -33,7 +33,7 @@ Landing de una sola página (estilo ReadCV): navegación sticky, hero con propue
 
 - Nombre e identidad: "Marco Gomes".
 - Logo: `public/images/logo-mark.png` (también usado como favicon); patrón en `public/images/pattern.png`.
-- Paleta: azul `#0e76bc` / `#0b66a4`, ink `#1a2128`.
+- Paleta: azul `#1d79ad` / `#0f5a84`, ink `#1a2128`.
 - Tipografía: Source Sans 3 (`@fontsource/source-sans-3`).
 - Tono: cercano, profesional, en primera persona.
 
