@@ -96,8 +96,8 @@ const person = {
 
       const sync = () => {
         const dark = root.dataset.theme === 'dark';
-        button?.setAttribute('aria-pressed', String(!dark));
-        button?.setAttribute('aria-label', dark ? 'Activate light mode' : 'Activate dark mode');
+        button?.setAttribute('aria-pressed', String(dark));
+        button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
         if (themeColor) themeColor.content = dark ? '#1c1917' : '#fafaf9';
       };
 

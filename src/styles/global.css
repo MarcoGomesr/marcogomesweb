@@ -14,13 +14,14 @@
   --selection: #e7e5e4;
   --btn: #292524;
   --btn-hover: #44403c;
-  --btn-text: #ffffff;
+  --btn-ink: #ffffff;
+  --btn-border: #1c1917;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #1c1917;
-  --ink: #e7e5e4;
+  --ink: #f5f5f4;
   --ink-deep: #fafaf9;
   --text: #d6d3d1;
   --text-soft: #a8a29e;
@@ -28,12 +29,13 @@
   --faint: #78716c;
   --line: #292524;
   --line-strong: #44403c;
-  --surface: #232020;
-  --surface-hover: #2a2624;
+  --surface: #292524;
+  --surface-hover: #33302e;
   --selection: #44403c;
   --btn: #f5f5f4;
   --btn-hover: #e7e5e4;
-  --btn-text: #1c1917;
+  --btn-ink: #1c1917;
+  --btn-border: #57534e;
 }
 
 *,
@@ -122,44 +124,59 @@ a {
   position: relative;
 }
 .theme-toggle {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
   cursor: pointer;
   transition:
-    color 0.2s ease,
+    background-color 0.2s ease,
     border-color 0.2s ease,
-    background-color 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 .theme-toggle:hover {
-  border-color: var(--line-strong);
-  background: var(--surface-hover);
-  color: var(--ink);
+  background-color: var(--surface-hover);
+  border-color: var(--line);
+  color: var(--ink-deep);
+}
+.theme-toggle:active {
+  transform: scale(0.96);
 }
 .theme-toggle:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 .theme-icon {
   grid-area: 1 / 1;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+.theme-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 .theme-icon-moon {
-  display: none;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
 }
-[data-theme="dark"] .theme-icon-sun {
-  display: none;
+html[data-theme="dark"] .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
 }
-[data-theme="dark"] .theme-icon-moon {
-  display: block;
+html[data-theme="dark"] .theme-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 /* Hero */
