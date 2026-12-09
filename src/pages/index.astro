@@ -1,60 +1,94 @@
 ---
 import Base from '../layouts/Base.astro';
-import SiteNav from '../components/SiteNav.astro';
-import Header from '../components/Header.astro';
-import ProjectsCarousel from '../components/ProjectsCarousel.astro';
-import Icon from '../components/Icon.astro';
-import Problems from '../components/Problems.astro';
-import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import { site, services, cta, whatsapp } from '../data/site';
+import { profile, site, cta, about, work, personal, widget } from '../data/site';
 ---
 
 <Base title={site.title} description={site.description}>
-  <SiteNav />
+  <main class="page">
+    <div class="hero">
+      <a class="hero-avatar" href={profile.href} aria-label={profile.name}>
+        <img src={profile.avatar.src} alt={profile.avatar.alt} width="130" height="130" />
+      </a>
 
-  <div class="page">
-    <Header />
+      <div class="hero-body">
+        <a class="hero-name" href={profile.href}>{profile.name}</a>
+        <p class="hero-bio">{profile.bio}</p>
+        <a class="btn" href={cta.href}>{cta.label}</a>
+      </div>
+    </div>
 
-    <main id="main" tabindex="-1" class="main">
-      <ProjectsCarousel />
+    <section aria-labelledby="work">
+      <h2 class="block-title" id="work">Work</h2>
+      <ul class="items">
+        {
+          work.map((item) => (
+            <li>
+              <strong>{item.href ? <a href={item.href}>{item.title}</a> : item.title}{item.note && <span class="note"> ({item.note})</span>}:</strong>{' '}
+              {item.text}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-      <Problems />
+    <section aria-labelledby="personal">
+      <h2 class="block-title" id="personal">Personal</h2>
+      <ul class="items">
+        {
+          personal.map((item) => (
+            <li>
+              {item.lead ? (
+                <>
+                  <a href={item.lead.href} target="_blank" rel="noopener">{item.lead.text}</a>{' '}
+                  {item.text}
+                </>
+              ) : (
+                <>
+                  <strong>{item.href ? <a href={item.href}>{item.title}</a> : item.title}:</strong>{' '}
+                  {item.text}
+                </>
+              )}
+            </li>
+          ))
+        }
+      </ul>
 
-      <section class="section section--services" id="servicios" aria-labelledby="servicios-title">
-        <h2 class="section-title" id="servicios-title">Servicios</h2>
-        <ul class="services-grid">
-          {
-            services.map((service) => (
-              <li class="service-card">
-                <Icon name={service.icon} />
-                <h3 class="service-title">{service.title}</h3>
-                <p class="service-description">{service.description}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+      <a class="widget" href={widget.href} target="_blank" rel="noopener">
+        <span class="widget-label">{widget.label}</span>
+        <span class="widget-title">{widget.title}</span>
+        <span class="widget-text">{widget.text}</span>
+        <span class="widget-meta">{widget.meta}</span>
+      </a>
+    </section>
 
-      <Process />
-      <Testimonials />
-
-      <section class="cta" aria-labelledby="cta-title">
-        <h2 class="cta-title" id="cta-title">{cta.title}</h2>
-        <p class="cta-text">{cta.text}</p>
-        <div class="cta-actions">
-          <a class="btn btn--primary" href={whatsapp.href} target="_blank" rel="noopener">
-            Abrir WhatsApp
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5Z" />
-              <path d="M8.6 9.1c.2-.6.5-.6.9-.6h.5c.2 0 .4 0 .5.4l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.2.3 0 .6.4.7 1.2 1.3 1.9 1.6.3.1.4 0 .6-.1l.4-.5c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .4-.2 1-.5 1.2-.3.3-1.2.5-2.2.2-2-.6-3.6-2.2-4.1-3.6-.3-.8-.2-1.7-.3-2.1Z" />
-            </svg>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <SiteFooter />
+    <section aria-labelledby="about">
+      <h2 class="block-title" id="about">About</h2>
+      <ul class="items">
+        {
+          about.items.map((item) => (
+            <li>
+              <strong>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</strong>{' '}
+              {item.text}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="socials">
+        {
+          about.socials.map((link, i) => (
+            <>
+              {i > 0 && <span class="socials-sep" aria-hidden="true"> · </span>}
+              <a
+                href={link.href}
+                target={link.href.startsWith('http') ? '_blank' : undefined}
+                rel={link.href.startsWith('http') ? 'noopener' : undefined}
+              >
+                {link.label}
+              </a>
+            </>
+          ))
+        }
+      </p>
+    </section>
+  </main>
 </Base>
