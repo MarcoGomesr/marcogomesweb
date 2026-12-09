@@ -2,6 +2,9 @@ export interface Link {
   label: string;
   href: string;
   primary?: boolean;
+  target?: string;
+  rel?: string;
+  dataEmail?: string;
 }
 
 export interface Item {
@@ -43,9 +46,14 @@ export const about = {
     },
   ] as Item[],
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/marcogomesr" },
-    { label: "GitHub", href: "https://github.com/MarcoGomesr" },
-    { label: "Mail", href: "mailto:marcogomesr@gmail.com" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/marcogomesr",
+      target: "_blank",
+      rel: "noopener",
+    },
+    { label: "GitHub", href: "https://github.com/MarcoGomesr", target: "_blank", rel: "noopener" },
+    { label: "Mail", href: "mailto:marcogomesr@gmail.com", dataEmail: "marcogomesr@gmail.com" },
   ] satisfies Link[],
 };
 

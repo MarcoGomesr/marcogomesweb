@@ -142,15 +142,24 @@ const person = {
         startViewTransition(toggle);
       });
 
-      const contactLink = document.querySelector('.contact-link');
-      if (contactLink) {
-        contactLink.addEventListener('click', (e) => {
+      const setupMailHandler = (element) => {
+      element.addEventListener('click', (e) => {
+        const email = element.dataset.email;
+        if (email) {
           e.preventDefault();
-          const email = contactLink.dataset.email;
           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
           window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-        });
-      }
+        }
+      });
+    };
+
+    const contactLink = document.querySelector('.contact-link');
+    if (contactLink) {
+      setupMailHandler(contactLink);
+    }
+
+    const socialEmailLinks = document.querySelectorAll('.socials a[data-email]');
+    socialEmailLinks.forEach(link => setupMailHandler(link));
     </script>
   </body>
 </html>

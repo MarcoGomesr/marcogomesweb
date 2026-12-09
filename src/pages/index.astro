@@ -80,13 +80,7 @@ import { profile, site, cta, about, work, personal, widget } from '../data/site'
           about.socials.map((link, i) => (
             <>
               {i > 0 && <span class="socials-sep" aria-hidden="true"> · </span>}
-              <a
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={link.href.startsWith('http') ? 'noopener' : undefined}
-              >
-                {link.label}
-              </a>
+              <a href={link.href} target={link.target} rel={link.rel} data-email={link.dataEmail}>{link.label}</a>
             </>
           ))
         }
