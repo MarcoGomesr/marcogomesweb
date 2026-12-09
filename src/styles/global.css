@@ -218,6 +218,7 @@ html[data-theme="dark"] .theme-icon-moon {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
   animation: photo-in 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
 }
 
@@ -461,11 +462,7 @@ html[data-theme="dark"] .theme-icon-moon {
 
   .hero {
     grid-template-columns: 1fr;
-  }
-
-  .hero-avatar {
-    width: 96px;
-    height: 96px;
+    gap: 16px;
   }
 
   .hero-name {
