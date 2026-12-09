@@ -32,7 +32,7 @@ export const site = {
 
 export const cta = {
   label: "Let's talk",
-  href: "https://mail.google.com/mail/u/0/?compose=new&to=marcogomesr@gmail.com",
+  href: "mailto:marcogomesr@gmail.com",
 };
 
 export const about = {
