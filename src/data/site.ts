@@ -20,8 +20,11 @@ export const profile = {
 };
 
 export const site = {
-  title: "Marco Gomes",
-  description: "I build web applications for teams and founders. If you are hiring",
+  name: "Marco Gomes",
+  title: "Marco Gomes — Software Developer for Web Apps",
+  description:
+    "Software developer with 10+ years building web applications for teams and founders. React, Next.js, and TypeScript. Available for hire.",
+  locale: "en_US",
 };
 
 export const cta = {
@@ -83,7 +86,6 @@ export const personal: Item[] = [
 export const widget = {
   label: "GitHub repo",
   title: "laravel-validation-en-espanol",
-  text: "Spanish validation messages for Laravel. Shared by the community on blogs and social posts.",
-  meta: "200+ shares across the web",
+  text: "Spanish validation messages for Laravel. +200 Shares on github community",
   href: "https://github.com/MarcoGomesr/laravel-validation-en-espanol",
 };

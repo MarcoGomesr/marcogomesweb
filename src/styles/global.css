@@ -91,6 +91,7 @@ a {
 }
 
 .hero-name {
+  margin: 0;
   width: fit-content;
   color: var(--ink);
   font-size: 30px;
@@ -98,7 +99,7 @@ a {
   line-height: 1.2;
 }
 
-.hero-name:hover {
+.hero-name a:hover {
   color: var(--ink-deep);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -106,8 +107,11 @@ a {
 }
 
 .hero-bio {
+  margin: 0;
   color: #57534e;
   font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 /* Button */
