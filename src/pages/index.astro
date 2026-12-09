@@ -6,12 +6,12 @@ import { profile, site, cta, about, work, personal, widget } from '../data/site'
 <Base title={site.title} description={site.description}>
   <main class="page">
     <div class="hero">
-      <a class="hero-avatar" href={profile.href} aria-label={profile.name}>
+      <div class="hero-avatar">
         <img src={profile.avatar.src} alt={profile.avatar.alt} width="130" height="130" />
-      </a>
+      </div>
 
       <div class="hero-body">
-        <p class="hero-name"><a href={profile.href}>{profile.name}</a></p>
+        <p class="hero-name">{profile.name}</p>
         <h1 class="hero-bio">{profile.bio}</h1>
         <a class="btn" href={cta.href}>{cta.label}</a>
       </div>

@@ -8,6 +8,35 @@
   --pill: #e7e5e4;
   --btn: #292524;
   --btn-hover: #44403c;
+  --btn-ink: #ffffff;
+  --btn-border: #1c1917;
+  --surface: #ffffff;
+  --surface-hover: #f5f5f4;
+  --dot: #d6d3d1;
+  --note: #a8a29e;
+  --selection: #e7e5e4;
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.06);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1c1917;
+  --ink: #f5f5f4;
+  --ink-deep: #fafaf9;
+  --text: #d6d3d1;
+  --muted: #a8a29e;
+  --line: #44403c;
+  --pill: #44403c;
+  --btn: #3a3634;
+  --btn-hover: #4a4543;
+  --btn-ink: #f5f5f4;
+  --btn-border: #57534e;
+  --surface: #292524;
+  --surface-hover: #33302e;
+  --dot: #57534e;
+  --note: #78716c;
+  --selection: #44403c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 *,
@@ -33,7 +62,7 @@ body {
 }
 
 ::selection {
-  background: #e7e5e4;
+  background: var(--selection);
   color: var(--ink-deep);
 }
 
@@ -67,6 +96,68 @@ a {
   width: min(640px, 100%);
   margin: 0 auto;
   padding: 96px 16px;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
+}
+
+.theme-icon {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s ease;
+}
+
+.theme-icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-icon-moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+html[data-theme="dark"] .theme-icon-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+html[data-theme="dark"] .theme-icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 /* Hero */
@@ -108,7 +199,7 @@ a {
 
 .hero-bio {
   margin: 0;
-  color: #57534e;
+  color: var(--text);
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
@@ -122,16 +213,35 @@ a {
   justify-self: start;
   width: fit-content;
   padding: 10px 20px;
-  border-radius: 12px;
+  border: 1px solid var(--btn-border);
+  border-radius: 10px;
   background: var(--btn);
-  color: #ffffff;
-  font-size: 16px;
+  color: var(--btn-ink);
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn:hover {
   background: var(--btn-hover);
+  box-shadow:
+    0 2px 4px rgba(28, 25, 23, 0.1),
+    0 4px 8px rgba(28, 25, 23, 0.06);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 /* Blocks: Work, Personal */
@@ -162,7 +272,7 @@ a {
   left: 2px;
   width: 4px;
   height: 4px;
-  background: #d6d3d1;
+  background: var(--dot);
 }
 
 .items strong {
@@ -182,7 +292,7 @@ a {
 }
 
 .items .note {
-  color: #a8a29e;
+  color: var(--note);
   font-weight: 500;
 }
 
@@ -195,15 +305,15 @@ a {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--surface);
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease;
 }
 
 .widget:hover {
-  border-color: #d6d3d1;
-  background: #f5f5f4;
+  border-color: var(--muted);
+  background: var(--surface-hover);
 }
 
 .widget-label {
@@ -252,7 +362,7 @@ a {
 }
 
 .socials-sep {
-  color: #a8a29e;
+  color: var(--note);
 }
 
 /* Mobile */
@@ -260,6 +370,11 @@ a {
 @media (max-width: 640px) {
   .page {
     padding: 56px 20px;
+  }
+
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
   }
 
   .hero {
@@ -277,5 +392,12 @@ a {
 
   .block-title {
     font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-icon {
+    transition: none;
   }
 }
