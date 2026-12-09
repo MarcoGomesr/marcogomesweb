@@ -36,6 +36,12 @@
   --btn-hover: #e7e5e4;
   --btn-ink: #1c1917;
   --btn-border: #57534e;
+  --font-height: 1.2;
+}
+
+html {
+  font-family: "Fraunces Variable", Fraunces, Georgia, "Times New Roman", serif;
+  font-size: 16px;
 }
 
 *,
@@ -390,8 +396,14 @@ html[data-theme="dark"] .theme-icon-moon {
   border-radius: 8px;
   background: var(--surface);
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+    border-color: 0.2s ease,
+    background-color: 0.2s ease;
+}
+
+/* Sections - prevent layout shift */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1000px;
 }
 
 .widget:hover {
