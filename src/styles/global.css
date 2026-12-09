@@ -20,23 +20,23 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #000000;
+  --bg: #1c1917;
   --ink: #f5f5f4;
   --ink-deep: #fafaf9;
-  --text: #a8a29e;
-  --muted: #78716c;
+  --text: #d6d3d1;
+  --muted: #a8a29e;
   --line: #44403c;
   --pill: #44403c;
-  --btn: #1a1a1a;
-  --btn-hover: #2d2d2d;
+  --btn: #3a3634;
+  --btn-hover: #4a4543;
   --btn-ink: #f5f5f4;
-  --btn-border: #404040;
-  --surface: #1a1a1a;
-  --surface-hover: #252525;
+  --btn-border: #57534e;
+  --surface: #292524;
+  --surface-hover: #33302e;
   --dot: #57534e;
   --note: #78716c;
-  --selection: #333033;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.36);
+  --selection: #44403c;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24), 0 1px 3px rgba(0, 0, 0, 0.18);
 }
 
 *,
