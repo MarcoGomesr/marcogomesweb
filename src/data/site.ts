@@ -15,7 +15,10 @@ export interface Item {
 export const profile = {
   name: "Marco Gomes",
   bio: "I build web applications for teams and founders. If you are hiring",
-  avatar: { src: "/images/avatar.jpg", alt: "A profile picture of Marco Gomes" },
+  avatar: {
+    src: "/images/avatar.jpg",
+    alt: "A profile picture of Marco Gomes",
+  },
   href: "/",
 };
 
@@ -29,7 +32,7 @@ export const site = {
 
 export const cta = {
   label: "Let's talk",
-  href: "mailto:marcogomesr@gmail.com",
+  href: "https://mail.google.com/mail/u/0/?compose=new&to=marcogomesr@gmail.com",
 };
 
 export const about = {
@@ -73,7 +76,7 @@ export const personal: Item[] = [
   {
     lead: {
       text: "Contributed",
-      href: "https://github.com/midudev/lolalolitaland.com/pull/190/changes",
+      href: "https://github.com/midudev/lolalolitaland.com/pull/190",
     },
     text: "to lolalolitaland open source project from midudev.",
   },
